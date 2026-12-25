@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Trowelled — tiling business website
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm start       # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Before going live: replace the placeholders
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Nothing about the business has been invented. Anything not yet real is in
+`[square brackets]` or labelled **Placeholder** on the page.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | Where |
+| --- | --- |
+| Business name, phone, WhatsApp number, email, address, hours | `src/config/site.ts` |
+| Licence, ABN, insurance, warranty, years of experience | `src/config/site.ts` → `credentials` |
+| Service areas, social links, Google rating and review count | `src/config/site.ts` |
+| Calculator rates (**the current ones are example numbers only**) | `src/config/pricing.ts` |
+| Services, process, Why Choose Us copy | `src/content/content.ts` |
+| Customer reviews (paste genuine reviews word for word) | `src/content/content.ts` → `testimonials` |
+| Partner logos and product brands | `src/content/content.ts` → `partners`, `brands` (logo files go in `public/logos/`) |
+| Project photos and the before/after pair | `src/content/content.ts` → `gallery`, `beforeAfter` |
+| Owner story paragraph | `src/components/About.tsx` |
+| Hero, About and Why Choose Us photos | `public/images/placeholder/` (imported in the components) |
 
-## Learn More
+When you replace an item, remove its `placeholder: true` flag and its label goes away.
 
-To learn more about Next.js, take a look at the following resources:
+The photos in `public/images/placeholder/` are stock images from Unsplash
+(Unsplash licence). They stand in for real project photography and shouldn't
+be presented as your own work.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contact form delivery
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The form posts to `src/app/api/quote/route.ts`. It validates the input on the
+client and again on the server, has a honeypot field, and resizes photos in the
+browser before uploading them. Enquiries are emailed through
+[Resend](https://resend.com). Copy `.env.example` to `.env.local` and set:
 
-## Deploy on Vercel
+```
+RESEND_API_KEY=...
+QUOTE_TO_EMAIL=you@yourdomain.com.au
+QUOTE_FROM_EMAIL="Website <quotes@yourdomain.com.au>"   # domain verified in Resend
+NEXT_PUBLIC_SITE_URL=https://www.yourdomain.com.au
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Without these variables, enquiries are logged to the terminal in development.
+In production the form shows an error with your phone number, so no lead is
+lost without anyone knowing.

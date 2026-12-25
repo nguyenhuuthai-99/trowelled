@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display--font-variation-settings: "wdth" 90;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ink: #141414;
+  --color-charcoal: #2a2927;
+  --color-graphite: #4a4743;
+  --color-muted: #6e6962;
+  --color-line: #e5e0d8;
+  --color-line-dark: #3b3936;
+  --color-stone-50: #f8f6f2;
+  --color-stone-100: #f0ece5;
+  --color-stone-200: #e3dcd0;
+  --color-sand: #c9b79c;
+  --color-sand-dark: #9c8665;
+  --color-whatsapp: #25d366;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --container-site: 82rem;
+
+  --animate-wa-ring: wa-ring 1.2s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+  --animate-wa-wiggle: wa-wiggle 1.6s ease-in-out infinite;
+  --animate-wa-jump: wa-jump 1.6s cubic-bezier(0.3, 0, 0.3, 1) infinite;
+
+  @keyframes wa-ring {
+    0% { transform: scale(1); opacity: 0.45; }
+    80%, 100% { transform: scale(1.7); opacity: 0; }
+  }
+
+  /* Shakes the icon while the button is in the air. */
+  @keyframes wa-wiggle {
+    0%, 60%, 100% { transform: rotate(0); }
+    10% { transform: rotate(-18deg); }
+    20% { transform: rotate(16deg); }
+    30% { transform: rotate(-14deg); }
+    40% { transform: rotate(10deg); }
+    50% { transform: rotate(-6deg); }
+  }
+
+  /* A big jump, a smaller bounce, squash on landing, then a short rest. */
+  @keyframes wa-jump {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    6% { transform: translateY(0) scale(1.15, 0.85); }
+    22% { transform: translateY(-34px) scale(0.92, 1.1); }
+    38% { transform: translateY(0) scale(1.18, 0.82); }
+    48% { transform: translateY(-14px) scale(0.96, 1.05); }
+    58% { transform: translateY(0) scale(1.08, 0.92); }
+    66% { transform: translateY(0) scale(1, 1); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  /* Headings: medium weight, tight tracking. Utilities can still override. */
+  .font-display,
+  .heading-xl,
+  .heading-lg {
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection { background: var(--color-sand); color: var(--color-ink); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { opacity: 1; }
+}
+
+/* Scroll reveal: content is only hidden when JS is running and motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html.js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.2em] text-muted;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-sand-dark;
+  }
+
+  .heading-xl {
+    @apply font-display text-[2.3rem] leading-[1.05] sm:text-[3.1rem] lg:text-[3.6rem] xl:text-[4.1rem];
+  }
+  .heading-lg {
+    @apply font-display text-[1.9rem] leading-[1.1] sm:text-[2.5rem] lg:text-[3rem];
+  }
+
+  .placeholder-tag {
+    @apply inline-flex items-center gap-1.5 border border-dashed border-sand-dark/60 bg-white/90 px-2 py-0.5 text-[0.65rem] font-medium uppercase tracking-[0.14em] text-sand-dark;
+  }
+
+  .field-label {
+    @apply mb-2 block text-[0.8rem] font-medium text-charcoal;
+  }
+  .field {
+    @apply block w-full border border-line bg-white px-4 py-3 text-[0.95rem] text-ink transition-colors placeholder:text-muted/70 hover:border-stone-200 focus:border-ink focus:outline-none;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-red-700;
+  }
+  .field-error {
+    @apply mt-1.5 text-[0.8rem] text-red-700;
+  }
 }
