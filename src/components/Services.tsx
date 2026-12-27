@@ -12,7 +12,7 @@ export function Services() {
         <SectionHeader
           align="split"
           eyebrow="Our services"
-          title={<span id="services-heading">Every surface, fully trowelled.</span>}
+          title={<span id="services-heading">Every surface, <span className="accent">fully trowelled.</span></span>}
           intro="One splashback or a full renovation: same method, same standard."
         />
 
@@ -30,7 +30,7 @@ export function Services() {
                 />
               </div>
               <p className="mt-6 text-[0.75rem] tabular-nums text-sand-dark">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-2 font-display text-[1.5rem] leading-tight">{s.title}</h3>
+              <h3 className="mt-2 font-display text-[1.2rem] leading-tight">{s.title}</h3>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{s.summary}</p>
               <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[0.82rem] text-graphite">
                 {s.points.map((p) => (
@@ -55,7 +55,7 @@ export function Services() {
               <p className="text-[0.75rem] tabular-nums text-sand-dark md:col-span-1">
                 {String(featured.length + i + 1).padStart(2, "0")}
               </p>
-              <h3 className="font-display text-[1.4rem] leading-tight md:col-span-4">{s.title}</h3>
+              <h3 className="font-display text-[1.1rem] leading-tight md:col-span-4">{s.title}</h3>
               <p className="text-[0.95rem] leading-relaxed text-muted md:col-span-5">{s.summary}</p>
               <a
                 href="#contact"

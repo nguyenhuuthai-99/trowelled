@@ -20,17 +20,17 @@ export const site = {
 
   // PLACEHOLDER — replace all contact details.
   phone: {
-    display: "04XX XXX XXX",
+    display: "0434 098 508",
     /** International format without spaces, used for tel: and WhatsApp links. */
-    e164: "+61400000000",
+    e164: "+614340985080",
   },
   whatsapp: {
     /** Digits only, including country code, no "+". */
-    number: "61400000000",
+    number: "61434098508",
     message:
       "Hi, I found you through your website and I'd like a quote for a tiling project.",
   },
-  email: "hello@yourdomain.com.au",
+  email: "admin@trowelled.com.au",
   /** Leave address null if you work from home and don't want it published. */
   address: null as null | {
     street: string;
@@ -40,17 +40,17 @@ export const site = {
     country: string;
   },
   hours: [
-    { days: "Mon – Fri", time: "[7:00am – 5:00pm]" },
-    { days: "Saturday", time: "[By appointment]" },
+    { days: "Mon – Sat", time: "[7:00am – 5:00pm]" },
+    { days: "Sun", time: "[By appointment]" },
   ],
 
   // PLACEHOLDER — credentials. Only list what you can verify.
   credentials: {
-    yearsExperience: "[X]",
-    licence: "[Licence No. XXXXXX]",
-    abn: "[ABN XX XXX XXX XXX]",
+    yearsExperience: "10+",
+    licence: "[Licence No. 495831C]",
+    abn: "[ABN 79 465 045 750]",
     insurance: "[Public liability insurance — insurer & cover]",
-    warranty: "[Workmanship warranty — e.g. X years]",
+    warranty: "[7+ years]",
   },
 
   // PLACEHOLDER — the suburbs/regions you actually service.
@@ -81,10 +81,10 @@ export const site = {
     url: null as string | null,
   },
 
-  /** hipages rating (provided by the business). Add your hipages profile URL to link it. */
+  /** hipages rating (provided by the business). Set url to null to show the rating without a link. */
   hipages: {
     rating: 5,
-    url: null as string | null,
+    url: "https://hipages.com.au/connect/huuthainguyen" as string | null,
   },
 } as const;
 

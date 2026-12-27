@@ -30,7 +30,7 @@ export function Testimonials() {
       <div className="container-site">
         <SectionHeader
           eyebrow="Testimonials"
-          title={<span id="reviews-heading">What our clients say.</span>}
+          title={<span id="reviews-heading">What our <span className="accent">clients say.</span></span>}
         />
 
         {/* Google summary */}
@@ -61,7 +61,7 @@ export function Testimonials() {
                 <Stars rating={featured.rating} />
                 {featured.placeholder && <PlaceholderTag />}
               </div>
-              <blockquote className="mt-8 font-display text-[1.45rem] leading-[1.35] text-ink sm:text-[1.9rem]">
+              <blockquote className="mt-8 text-[1.3rem] font-medium leading-[1.4] text-ink sm:text-[1.6rem]">
                 &ldquo;{featured.quote}&rdquo;
               </blockquote>
               <figcaption className="mt-8 flex flex-wrap items-center gap-x-3 text-[0.9rem]">

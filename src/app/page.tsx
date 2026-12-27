@@ -68,10 +68,10 @@ export default function Home() {
         <About />
         <Services />
         <Process />
-        <Partners />
+        {/* <Partners /> */}
         <WhyChooseUs />
-        <Testimonials />
-        <Brands />
+        {/* <Testimonials /> */}
+        {/* <Brands /> */}
         <Gallery />
         <CalculatorTeaser />
         <Contact />

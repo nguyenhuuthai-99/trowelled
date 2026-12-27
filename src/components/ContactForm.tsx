@@ -147,7 +147,7 @@ export function ContactForm() {
     return (
       <div ref={statusRef} tabIndex={-1} role="status" className="border border-line bg-white p-8 outline-none sm:p-12">
         <span className="flex size-12 items-center justify-center bg-ink text-white"><Check className="size-6" /></span>
-        <h3 className="mt-8 font-display text-3xl">Thank you. Your enquiry has been sent.</h3>
+        <h3 className="mt-8 font-display text-2xl leading-tight">Thank you. Your enquiry has been sent.</h3>
         <p className="mt-4 max-w-md text-[1rem] leading-relaxed text-muted">
           We&rsquo;ll be in touch shortly to talk through your project and arrange a time to measure. If it&rsquo;s
           urgent, call us on{" "}

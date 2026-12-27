@@ -13,7 +13,7 @@ export function Contact() {
       <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5" data-reveal>
           <p className="eyebrow">Get a free quote</p>
-          <h2 id="contact-heading" className="heading-lg mt-5">Tell us about your project.</h2>
+          <h2 id="contact-heading" className="heading-lg mt-5">Tell us about <span className="accent">your project.</span></h2>
           <p className="mt-6 max-w-md text-[1.02rem] leading-relaxed text-muted">
             Free and no obligation.
           </p>

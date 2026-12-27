@@ -43,8 +43,8 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-white transition-[border-color,box-shadow] ${
-        scrolled || open ? "border-b border-line" : "border-b border-transparent"
+      className={`sticky top-0 z-40 bg-ink text-white transition-[border-color,box-shadow] ${
+        scrolled || open ? "border-b border-line-dark" : "border-b border-transparent"
       }`}
     >
       <a
@@ -55,14 +55,14 @@ export function Navbar() {
       </a>
       <div className="container-site flex h-[4.5rem] items-center justify-between gap-6 lg:h-20">
         <Link href="/" aria-label={`${site.name} home`} onClick={close} className="min-w-0">
-          <Logo name={site.name} />
+          <Logo name={site.name} light />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-6 whitespace-nowrap text-[0.88rem] text-graphite xl:gap-8">
+          <ul className="flex items-center gap-6 whitespace-nowrap text-[0.72rem] font-bold uppercase tracking-[0.16em] text-white/75 xl:gap-8">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="py-2 transition-colors hover:text-ink">
+                <a href={item.href} className="py-2 transition-colors hover:text-accent">
                   {item.label}
                 </a>
               </li>
@@ -73,7 +73,7 @@ export function Navbar() {
         <div className="flex shrink-0 items-center gap-2 sm:gap-5">
           <a
             href={telHref}
-            className="hidden items-center gap-2 whitespace-nowrap text-[0.88rem] font-medium text-ink 2xl:flex"
+            className="hidden items-center gap-2 whitespace-nowrap text-[0.88rem] font-bold text-white 2xl:flex"
           >
             <Phone className="size-4" />
             {site.phone.display}
@@ -81,7 +81,7 @@ export function Navbar() {
           <a
             href={telHref}
             aria-label={`Call ${site.phone.display}`}
-            className="flex size-11 items-center justify-center text-ink 2xl:hidden"
+            className="flex size-11 items-center justify-center text-white 2xl:hidden"
           >
             <Phone className="size-5" />
           </a>
@@ -108,16 +108,16 @@ export function Navbar() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 overflow-y-auto bg-white lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 overflow-y-auto bg-ink text-white lg:hidden"
       >
         <nav aria-label="Mobile" className="container-site flex min-h-full flex-col pb-10 pt-4">
-          <ul className="divide-y divide-line border-b border-line">
+          <ul className="divide-y divide-line-dark border-b border-line-dark">
             {nav.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={close}
-                  className="flex items-center justify-between py-5 font-display text-2xl text-ink"
+                  className="flex items-center justify-between py-5 font-display text-2xl text-white hover:text-accent"
                 >
                   {item.label}
                 </a>
@@ -128,7 +128,7 @@ export function Navbar() {
             <ButtonLink href="#contact" onClick={close} arrow>
               Get a Free Quote
             </ButtonLink>
-            <ButtonLink href={telHref} variant="outline">
+            <ButtonLink href={telHref} variant="outline-light">
               <Phone className="size-4" /> Call {site.phone.display}
             </ButtonLink>
           </div>

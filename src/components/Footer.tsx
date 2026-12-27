@@ -20,16 +20,16 @@ export function Footer() {
   ).filter(([, url]) => url);
 
   return (
-    <footer className="bg-ink text-white">
+    <footer className="dark-section">
       {/* Closing CTA */}
       <div className="border-b border-line-dark">
         <div className="container-site flex flex-col gap-8 py-20 sm:py-24 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="eyebrow text-stone-200/60 before:bg-sand">Ready when you are</p>
-            <h2 className="heading-lg mt-5">Let&rsquo;s talk about your project.</h2>
+            <p className="eyebrow text-white">Ready when you are</p>
+            <h2 className="heading-lg mt-5">Let&rsquo;s talk about <span className="accent">your project.</span></h2>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="#contact" variant="light" arrow>Get a Free Quote</ButtonLink>
+            <ButtonLink href="#contact" arrow>Get a Free Quote</ButtonLink>
             <ButtonLink href={telHref} variant="outline-light">Call {site.phone.display}</ButtonLink>
           </div>
         </div>
@@ -37,7 +37,7 @@ export function Footer() {
 
       <div className="container-site grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
         <div className="sm:col-span-2 lg:col-span-3">
-          <Logo name={site.name} light />
+          <Logo name={site.name} light variant="full" />
           <p className="mt-6 max-w-xs text-[0.9rem] leading-relaxed text-stone-200/65">{site.description}</p>
           {socials.length > 0 ? (
             <ul className="mt-8 flex gap-3">
@@ -55,7 +55,7 @@ export function Footer() {
         </div>
 
         <nav aria-label="Services" className="lg:col-span-2">
-          <h3 className="text-[0.72rem] font-medium uppercase tracking-[0.2em] text-sand">Services</h3>
+          <h3 className="text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-sand">Services</h3>
           <ul className="mt-5 space-y-2.5 text-[0.9rem] text-stone-200/75">
             {services.map((s) => (
               <li key={s.id}><Link href="/#services" className="hover:text-white">{s.title}</Link></li>
@@ -64,7 +64,7 @@ export function Footer() {
         </nav>
 
         <nav aria-label="Footer" className="lg:col-span-2">
-          <h3 className="text-[0.72rem] font-medium uppercase tracking-[0.2em] text-sand">Navigate</h3>
+          <h3 className="text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-sand">Navigate</h3>
           <ul className="mt-5 space-y-2.5 text-[0.9rem] text-stone-200/75">
             {nav.map((n) => (
               <li key={n.href}><a href={n.href} className="hover:text-white">{n.label}</a></li>
@@ -73,7 +73,7 @@ export function Footer() {
         </nav>
 
         <div className="lg:col-span-3">
-          <h3 className="text-[0.72rem] font-medium uppercase tracking-[0.2em] text-sand">Contact</h3>
+          <h3 className="text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-sand">Contact</h3>
           <ul className="mt-5 space-y-2.5 text-[0.9rem] text-stone-200/75">
             <li><a href={telHref} className="hover:text-white">{site.phone.display}</a></li>
             <li><a href={mailHref} className="[overflow-wrap:anywhere] hover:text-white">{site.email}</a></li>
@@ -88,12 +88,6 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="lg:col-span-2">
-          <h3 className="text-[0.72rem] font-medium uppercase tracking-[0.2em] text-sand">Service areas</h3>
-          <ul className="mt-5 space-y-2.5 text-[0.9rem] text-stone-200/75">
-            {site.serviceAreas.map((a) => <li key={a}>{a}</li>)}
-          </ul>
-        </div>
       </div>
 
       <div className="border-t border-line-dark">

@@ -20,7 +20,7 @@ export function WhyChooseUs() {
           {/* Credential callout: replace placeholder values in src/config/site.ts */}
           <div className="absolute bottom-0 left-0 hidden max-w-sm bg-white p-8 sm:block">
             <Shield className="size-7 text-sand-dark" />
-            <p className="mt-4 font-display text-xl leading-snug">Licensed and insured.</p>
+            <p className="mt-4 font-display text-lg leading-tight">Licensed and insured.</p>
             <p className="mt-2 text-[0.85rem] text-muted">
               {site.credentials.licence} · {site.credentials.warranty}
             </p>
@@ -30,8 +30,8 @@ export function WhyChooseUs() {
         <div className="container-site py-24 sm:py-32 lg:max-w-none lg:pl-20 lg:pr-[max(3rem,calc((100vw-82rem)/2+3rem))]">
           <div data-reveal>
             <p className="eyebrow">Why choose us</p>
-            <h2 id="why-heading" className="heading-lg mt-5">
-              Built properly, underneath and on top.
+            <h2 id="why-heading" className="heading-lg mt-5 lg:text-[2.3rem] xl:text-[2.8rem]">
+              Built properly, <span className="accent">underneath and on top.</span>
             </h2>
           </div>
           <dl className="mt-14 divide-y divide-line border-t border-line">
@@ -40,7 +40,7 @@ export function WhyChooseUs() {
                 <span className="row-span-2 pt-1.5 text-[0.75rem] tabular-nums text-sand-dark sm:row-span-1 lg:row-span-2 xl:row-span-1" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <dt className="font-display text-[1.25rem] leading-tight">{item.title}</dt>
+                <dt className="font-display text-[1.02rem] leading-tight">{item.title}</dt>
                 <dd className="col-start-2 text-[0.95rem] leading-relaxed text-muted sm:col-start-3 lg:col-start-2 xl:col-start-3">{item.text}</dd>
               </div>
             ))}

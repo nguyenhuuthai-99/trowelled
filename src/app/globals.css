@@ -3,19 +3,26 @@
 @theme {
   --font-sans: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sans-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display--font-variation-settings: "wdth" 90;
+  /* Display: Archivo at its widest and heaviest, like a poster headline. */
+  --font-display--font-variation-settings: "wdth" 125;
 
-  --color-ink: #141414;
-  --color-charcoal: #2a2927;
-  --color-graphite: #4a4743;
-  --color-muted: #6e6962;
-  --color-line: #e5e0d8;
-  --color-line-dark: #3b3936;
-  --color-stone-50: #f8f6f2;
-  --color-stone-100: #f0ece5;
-  --color-stone-200: #e3dcd0;
-  --color-sand: #c9b79c;
-  --color-sand-dark: #9c8665;
+  --color-ink: #0b0b0b;
+  --color-charcoal: #151515;
+  --color-graphite: #3d3d3d;
+  --color-muted: #666666;
+  --color-line: #e3e3e3;
+  --color-line-dark: #2b2b2b;
+  --color-stone-50: #f6f6f5;
+  --color-stone-100: #efefee;
+  --color-stone-200: #dcdcdb;
+  /* Brand orange, taken from the logo. "sand" = bright (dark backgrounds, fills),
+     "sand-dark" = deeper orange that keeps small text readable on white. */
+  --color-sand: #f8741c;
+  --color-sand-dark: #c4520a;
+  --color-accent: #f8741c;
+  --color-accent-ink: #c4520a;
+  /* Orange for large headings on white: close to the logo, 3.4:1 contrast. */
+  --color-accent-heading: #ef6a12;
   --color-whatsapp: #25d366;
 
   --container-site: 82rem;
@@ -65,15 +72,16 @@
     @apply bg-white font-sans text-ink antialiased;
   }
 
-  /* Headings: medium weight, tight tracking. Utilities can still override. */
+  /* Headings: black weight, extra wide, uppercase. Utilities can still override. */
   .font-display,
   .heading-xl,
   .heading-lg {
-    font-weight: 500;
-    letter-spacing: -0.025em;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
   }
 
-  ::selection { background: var(--color-sand); color: var(--color-ink); }
+  ::selection { background: var(--color-accent); color: var(--color-ink); }
 
   :focus-visible {
     outline: 2px solid var(--color-ink);
@@ -103,19 +111,34 @@
     @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12;
   }
 
+  /* Small bold label with an orange tile, like "EST. 1974" in a poster layout. */
   .eyebrow {
-    @apply flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.2em] text-muted;
+    @apply flex items-center gap-2.5 text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-ink;
   }
   .eyebrow::before {
     content: "";
-    @apply block h-px w-8 bg-sand-dark;
+    @apply block size-2 shrink-0 bg-accent;
   }
 
   .heading-xl {
-    @apply font-display text-[2.3rem] leading-[1.05] sm:text-[3.1rem] lg:text-[3.6rem] xl:text-[4.1rem];
+    @apply font-display text-[min(2.4rem,8vw)] leading-[0.92] sm:text-[3.4rem] lg:text-[4.2rem] xl:text-[4.8rem];
   }
   .heading-lg {
-    @apply font-display text-[1.9rem] leading-[1.1] sm:text-[2.5rem] lg:text-[3rem];
+    @apply font-display text-[min(1.9rem,7.6vw)] leading-[0.95] sm:text-[2.6rem] lg:text-[3.1rem];
+  }
+
+  /* Orange words inside a heading. */
+  .accent { @apply text-accent-heading; }
+  .dark-section .accent, .accent-light { @apply text-accent; }
+
+  /* Black section with an orange glow rising from the bottom. */
+  .dark-section {
+    @apply relative isolate overflow-hidden bg-ink text-white;
+  }
+  .dark-section::before {
+    content: "";
+    @apply pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%];
+    background: radial-gradient(60% 80% at 50% 100%, rgb(248 116 28 / 0.28), transparent 70%);
   }
 
   .placeholder-tag {

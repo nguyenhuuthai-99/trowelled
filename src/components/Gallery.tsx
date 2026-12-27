@@ -48,7 +48,7 @@ export function Gallery() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
           <div className="lg:col-span-7">
             <p className="eyebrow">Project gallery</p>
-            <h2 id="projects-heading" className="heading-lg mt-5">Recent work.</h2>
+            <h2 id="projects-heading" className="heading-lg mt-5">Recent <span className="accent">work.</span></h2>
             {hasPlaceholders && (
               <p className="mt-5">
                 <PlaceholderTag>Sample photos — replace with your completed projects</PlaceholderTag>
@@ -63,7 +63,7 @@ export function Gallery() {
                   type="button"
                   aria-pressed={filter === f}
                   onClick={() => setFilter(f)}
-                  className={`shrink-0 border px-4 py-2 text-[0.85rem] transition-colors ${
+                  className={`shrink-0 border px-4 py-2.5 text-[0.7rem] font-extrabold uppercase tracking-[0.14em] transition-colors ${
                     filter === f ? "border-ink bg-ink text-white" : "border-line text-graphite hover:border-ink"
                   }`}
                 >
@@ -93,7 +93,7 @@ export function Gallery() {
                 />
                 <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/55 to-transparent p-5 pt-16 text-white">
                   <span>
-                    <span className="block font-display text-lg leading-tight">{g.title}</span>
+                    <span className="block font-display text-[0.95rem] leading-tight">{g.title}</span>
                     <span className="mt-1 block text-[0.78rem] text-white/75">{g.category} · {g.location}</span>
                   </span>
                 </span>
@@ -106,7 +106,7 @@ export function Gallery() {
           <div className="mt-20 grid gap-10 border-t border-line pt-16 lg:grid-cols-12 lg:gap-12" data-reveal>
             <div className="lg:col-span-4">
               <p className="eyebrow">Before &amp; after</p>
-              <h3 className="mt-4 font-display text-2xl leading-tight sm:text-3xl">{beforeAfter.title}</h3>
+              <h3 className="mt-4 font-display text-xl leading-tight sm:text-2xl">{beforeAfter.title}</h3>
               <p className="mt-2 text-[0.9rem] text-muted">{beforeAfter.location}</p>
               {beforeAfter.placeholder && (
                 <p className="mt-5"><PlaceholderTag>Demo pair — use photos of the same room</PlaceholderTag></p>

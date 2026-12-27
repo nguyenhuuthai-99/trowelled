@@ -2,21 +2,22 @@ import Image from "next/image";
 import type { ComponentProps, ReactNode } from "react";
 import logoMark from "../../public/brand/logo-mark.png";
 import logoFullLight from "../../public/brand/logo-full-light.png";
+import logoMarkLight from "../../public/brand/logo-mark-light.png";
 import type { SimpleIcon } from "simple-icons";
 
 type Variant = "primary" | "outline" | "light" | "outline-light" | "text";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-white hover:bg-charcoal border border-ink",
+  primary: "bg-accent text-ink hover:bg-white hover:border-ink border border-accent",
   outline: "border border-ink text-ink hover:bg-ink hover:text-white",
-  light: "bg-white text-ink hover:bg-stone-100 border border-white",
+  light: "bg-white text-ink hover:bg-accent hover:border-accent border border-white",
   "outline-light": "border border-white/50 text-white hover:border-white hover:bg-white hover:text-ink",
-  text: "text-ink underline decoration-sand-dark decoration-1 underline-offset-[6px] hover:decoration-ink px-0! py-0!",
+  text: "whitespace-normal! text-left text-ink underline decoration-accent decoration-2 underline-offset-[6px] hover:decoration-ink px-0! py-0!",
 };
 
 export function buttonClass(variant: Variant = "primary", extra = "") {
   return [
-    "inline-flex items-center justify-center gap-2.5 whitespace-nowrap px-6 py-3.5 text-[0.9rem] font-medium tracking-[0.01em] transition-colors duration-200",
+    "inline-flex items-center justify-center gap-2.5 whitespace-nowrap px-6 py-3.5 text-[0.78rem] font-extrabold uppercase tracking-[0.12em] transition-colors duration-200",
     variants[variant],
     extra,
   ].join(" ");
@@ -52,7 +53,7 @@ export function SectionHeader({
   dark?: boolean;
   className?: string;
 }) {
-  const eyebrowCls = dark ? "eyebrow text-stone-200/70 before:bg-sand" : "eyebrow";
+  const eyebrowCls = dark ? "eyebrow text-white" : "eyebrow";
   if (align === "split") {
     return (
       <div className={`grid gap-6 lg:grid-cols-12 lg:gap-12 ${className}`} data-reveal>
@@ -86,7 +87,20 @@ export function PlaceholderTag({ children = "Placeholder", className = "" }: { c
 /* ---------- Logo ---------- */
 
 /** Brand logo, generated from src/app/logo.png (see public/brand/). */
-export function Logo({ name, light = false, className = "" }: { name: string; light?: boolean; className?: string }) {
+export function Logo({
+  name,
+  light = false,
+  variant = "mark",
+  className = "",
+}: {
+  name: string;
+  light?: boolean;
+  variant?: "mark" | "full";
+  className?: string;
+}) {
+  if (light && variant === "mark") {
+    return <Image src={logoMarkLight} alt={name} preload className={`h-11 w-auto sm:h-12 lg:h-[3.25rem] ${className}`} sizes="6rem" />;
+  }
   return light ? (
     <Image src={logoFullLight} alt={name} className={`h-auto w-44 sm:w-52 ${className}`} sizes="13rem" />
   ) : (

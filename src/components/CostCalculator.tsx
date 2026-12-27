@@ -84,7 +84,7 @@ export function CostCalculator() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="eyebrow">Cost calculator</p>
-            <h1 id="calculator-heading" className="heading-lg mt-5">Estimate your project.</h1>
+            <h1 id="calculator-heading" className="heading-lg mt-5">Estimate <span className="accent">your project.</span></h1>
           </div>
           <p className="max-w-md self-end text-[1.02rem] leading-relaxed text-muted lg:col-span-5 lg:justify-self-end">
             An indicative price in seconds. We confirm it with a free on-site measure.
@@ -101,7 +101,7 @@ export function CostCalculator() {
                   <label
                     key={t.id}
                     className={`flex cursor-pointer flex-col border px-4 py-3 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${
-                      projectType === t.id ? "border-ink bg-stone-50" : "border-line hover:border-stone-200"
+                      projectType === t.id ? "border-accent bg-accent/8 shadow-[inset_0_0_0_1px_var(--color-accent)]" : "border-line hover:border-ink"
                     }`}
                   >
                     <input type="radio" name="projectType" value={t.id} checked={projectType === t.id} onChange={() => setProjectType(t.id)} className="sr-only" />
@@ -158,7 +158,7 @@ export function CostCalculator() {
                   <label
                     key={c.id}
                     className={`flex cursor-pointer flex-col border px-4 py-3 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${
-                      complexity === c.id ? "border-ink bg-stone-50" : "border-line hover:border-stone-200"
+                      complexity === c.id ? "border-accent bg-accent/8 shadow-[inset_0_0_0_1px_var(--color-accent)]" : "border-line hover:border-ink"
                     }`}
                   >
                     <input type="radio" name="complexity" value={c.id} checked={complexity === c.id} onChange={() => setComplexity(c.id)} className="sr-only" />
@@ -178,7 +178,7 @@ export function CostCalculator() {
                     <label
                       key={x.id}
                       className={`flex cursor-pointer items-start gap-3 border px-4 py-3 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${
-                        on ? "border-ink bg-stone-50" : "border-line hover:border-stone-200"
+                        on ? "border-accent bg-accent/8 shadow-[inset_0_0_0_1px_var(--color-accent)]" : "border-line hover:border-ink"
                       }`}
                     >
                       <input type="checkbox" checked={on} onChange={() => toggleExtra(x.id)} className="sr-only" />

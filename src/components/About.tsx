@@ -6,7 +6,7 @@ import planningImg from "../../public/images/placeholder/planning.jpg";
 export function About() {
   const c = site.credentials;
   const facts = [
-    { label: "Experience", value: `${c.yearsExperience}+ years on the tools`, Icon: Medal },
+    { label: "Experience", value: `${c.yearsExperience} years on the tools`, Icon: Medal },
     { label: "Licence", value: c.licence, Icon: IdCard },
     { label: "Warranty", value: c.warranty, Icon: Shield },
   ];
@@ -18,10 +18,10 @@ export function About() {
         <div className="lg:col-span-6">
           <p className="eyebrow">About us</p>
           <h2 id="about-heading" className="heading-lg mt-5">
-            Tiling with no shortcuts underneath.
+            Tiling with no <span className="accent">shortcuts</span> underneath.
           </h2>
         </div>
-        <p className="font-display text-[1.35rem] leading-[1.4] text-ink sm:text-[1.6rem] lg:col-span-6">
+        <p className="font-display text-[1.1rem] leading-[1.2] text-ink sm:text-[1.3rem] lg:col-span-6 lg:max-w-md lg:justify-self-end">
           Every tile we lay is fully trowelled. We never spot fix.
         </p>
       </div>
